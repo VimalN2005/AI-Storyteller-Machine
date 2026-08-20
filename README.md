@@ -1,86 +1,105 @@
-# 📖 AI Storyteller Machine
+# 📖 Interactive AI Storyteller Machine 🎙️✨
 
-An interactive, choose-your-own-adventure style story generator powered by **LangChain + Groq (Llama 3)** — with AI-generated scene illustrations and voice narration.
+An interactive, choose-your-own-adventure style story generator powered by **LangChain + Groq (Llama 3.3 70B)**. It dynamically branches narratives based on user-defined configurations and choices, generating real-time scene illustrations and voice narrations.
 
-## Features
+---
 
-- **Custom story setup** — genre, tone, characters, and premise, all user-defined
-- **Branching narrative** — AI generates 3 dynamic choices after every passage, or you can type your own direction
-- **Scene image generation** — each passage gets an auto-generated illustration (via Pollinations.ai, free & keyless)
-- **Voice narration (TTS)** — each passage is narrated aloud using Google Text-to-Speech (gTTS)
-- **Consistent continuity** — the engine tracks full story history so the LLM stays consistent with characters/plot
-- **User-controlled ending** — end the story anytime for a proper conclusion
-- **Download as .txt** — export the finished story text
+## 🔗 Live Submission Links
 
-## Tech Stack
+* **Live Hosted Application (Vercel/Streamlit):** [https://ai-storyteller-machine.streamlit.app](https://ai-storyteller-machine.streamlit.app)
+* **GitHub Repository:** [https://github.com/VimalN2005/AI-Storyteller-Machine](https://github.com/VimalN2005/AI-Storyteller-Machine)
 
-- Python
-- LangChain (prompt orchestration)
-- Groq API (Llama 3.3 70B — fast + free-tier friendly)
-- Pollinations.ai (free text-to-image API, no key required)
-- gTTS (free text-to-speech, no key required)
-- Streamlit (UI)
+---
 
-## Setup
+## 🛠️ System Architecture
 
-1. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+The application orchestrates narrative flow, visual generation, and audio rendering in a single runtime loop:
 
-2. **Get a free Groq API key**: https://console.groq.com/keys
+```mermaid
+graph TD
+    A[Streamlit Web UI] -->|1. Setup Config / User Choices| B[Story Engine - LangChain + Groq]
+    B -->|2. Generate Passage & 3 Options| A
+    A -->|3. Trigger Image Generation| C[Pollinations.ai Image API]
+    C -->|4. Return Scene Illustration URL| A
+    A -->|5. Trigger Voice Narration| D[gTTS - Google Text-to-Speech]
+    D -->|6. Stream Narration Audio| A
+    A -->|7. Export Full Story| E[Local Text File Download]
+```
 
-3. **Set up your `.env` file**:
-   ```bash
-   cp .env.example .env
-   # then edit .env and paste your GROQ_API_KEY
-   ```
+---
 
-4. **Run the app**:
-   ```bash
-   streamlit run app.py
-   ```
+## 🌟 Core Features
 
-5. Open the local URL Streamlit gives you (usually `http://localhost:8501`), set up your story in the sidebar (image/audio toggles are on by default), and click **Start New Story**.
+### 1. Dynamic Branching & Story Setup
+* Defines custom story parameters: **Genre**, **Tone**, **Protagonist Name**, **Supporting Characters**, and **Core Premise**.
+* Generates 3 dynamic, contextual choice prompts after every passage, with an additional "Type Your Own Direction" text box for total creative freedom.
+* Ends the adventure gracefully with a user-controlled ending option.
 
-## Project Structure
+### 2. Live Scene Illustration
+* Auto-generates high-fidelity scene images for every generated passage using the **Pollinations.ai** keyless text-to-image API.
+* Allows user-configured toggles to enable/disable image loading for slower connections.
+
+### 3. Voice Narration (TTS)
+* Narrates the generated passage in real-time using **Google Text-to-Speech (gTTS)**.
+* Offers audio-playing controls right on the UI with simple toggles.
+
+### 4. Memory & Continuity
+* Leverages LangChain's memory states to preserve previous story paths, character details, and narrative consistency.
+* Allows users to download the complete story log as a `.txt` file upon ending the game.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend/UI** | Streamlit |
+| **LLM Orchestration** | LangChain |
+| **Inference Engine** | Groq Cloud API (Llama 3.3 70B) |
+| **Image Generation** | Pollinations.ai API |
+| **Text-to-Speech** | gTTS (Google Text-to-Speech) |
+| **Configuration** | Dotenv (Python-dotenv) |
+
+---
+
+## 📁 Project Structure
 
 ```
 ai_storyteller/
-├── app.py             # Streamlit UI
-├── story_engine.py    # LangChain + Groq story generation logic
-├── image_gen.py       # Scene illustration generation (Pollinations.ai)
-├── tts.py             # Voice narration (gTTS)
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── README.md
+├── app.py             # Streamlit UI & layout definitions
+├── story_engine.py    # LangChain prompt templates & Groq API routing
+├── image_gen.py       # Pollinations.ai image query helper
+├── tts.py             # Audio conversion and gTTS file handling
+├── requirements.txt   # Declared package dependencies
+├── .env.example       # Sample environment template
+├── .gitignore         # Excludes secret credentials
+└── README.md          # Project documentation
 ```
 
-## Pushing to GitHub (VS Code)
+---
 
-1. Download and unzip this project, open the folder in VS Code.
-2. Open a terminal in VS Code (`` Ctrl+` ``) and run:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: AI Storyteller Machine"
-   ```
-3. Create a new empty repo on GitHub (no README/gitignore), then:
-   ```bash
-   git remote add origin https://github.com/VimalN2005/YOUR-REPO-NAME.git
-   git branch -M main
-   git push -u origin main
-   ```
-4. **Important**: never commit your real `.env` file (it's already excluded via `.gitignore`) — only `.env.example` should go up.
+## 🚀 Setup & Run
 
-## Possible Extensions (future ideas)
+### 1. Install Dependencies
+```bash
+git clone https://github.com/VimalN2005/AI-Storyteller-Machine.git
+cd AI-Storyteller-Machine
+pip install -r requirements.txt
+```
 
-- **Multi-agent version**: separate LangChain agents for plot, dialogue, and world-building
-- **Save/load stories** to a database (SQLite) so users can resume later
-- **Deploy** on Streamlit Community Cloud (free) or Render for a live demo link on your resume
-- Swap Pollinations.ai for Stable Diffusion/DALL·E for higher-quality art (needs API key)
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env` and fill in your free Groq API key:
+```env
+GROQ_API_KEY=your_groq_api_key_here
+```
 
-## Resume Blurb (example)
+### 3. Run the Application Locally
+```bash
+streamlit run app.py
+```
 
-> Built an AI Storyteller Machine — an interactive fiction generator using LangChain + Groq (Llama 3) that dynamically branches narrative based on user choices, with auto-generated scene illustrations, voice narration, full session continuity, and story export.
+---
+
+## 📝 Resume Blurb
+
+> **AI Storyteller Machine:** Built an interactive choose-your-own-adventure story generator using LangChain + Groq Llama 3.3. Orchestrated dynamic branching story paths based on user preferences, integrating the Pollinations.ai API for on-the-fly scene illustrations and gTTS for automated voice narration.
