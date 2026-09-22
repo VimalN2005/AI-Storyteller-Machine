@@ -1,84 +1,56 @@
-# 📖 Interactive AI Storyteller Machine 🎙️✨
+# 🎬 AI Storyteller & YouTube Video Machine 🚀
 
-An interactive, choose-your-own-adventure style story generator powered by **LangChain + Groq (Llama 3.3 70B)**. It dynamically branches narratives based on user-defined configurations and choices, generating real-time scene illustrations and voice narrations.
+An end-to-end AI creation studio powered by **Groq (Llama 3.3 70B)**, **Edge-TTS (Natural Neural Voices)**, **Pollinations.ai (FLUX 3D Pixar Art)**, and **MoviePy 2.x (Ken Burns Animation & Video Assembly)**.
 
----
-
-## 🔗 Live Submission Links
-
-* **Live Hosted Application (Vercel/Streamlit):** [https://ai-storyteller-machine.streamlit.app](https://ai-storyteller-machine.streamlit.app)
-* **GitHub Repository:** [https://github.com/VimalN2005/AI-Storyteller-Machine](https://github.com/VimalN2005/AI-Storyteller-Machine)
+Built to generate upload-ready **YouTube Kids Stories, Nursery Rhymes, and Shorts (.MP4)** completely free without expensive subscriptions.
 
 ---
 
-## 🛠️ System Architecture
+## 🌟 What's New: YouTube Video Studio vs Original
 
-The application orchestrates narrative flow, visual generation, and audio rendering in a single runtime loop:
+| Feature | Original Version | Upgraded Version 🎬 |
+| :--- | :--- | :--- |
+| **Output** | Text + Still Image + Player | **Direct .MP4 Video Export** (YouTube Landscape & Shorts) |
+| **Voice Engine** | Robotic `gTTS` | **Edge-TTS Natural Neural Voices** (`hi-IN-SwaraNeural`, `hi-IN-MadhurNeural`) |
+| **Animation** | Static picture | **Ken Burns Pan & Zoom Motion Effect** (Smooth 24fps) |
+| **Subtitles** | Plain text on UI | **Bouncing / Centered Hindi Subtitle Pill Overlay** |
+| **Art Style** | Generic random styles | **3D Disney/Pixar Kids Animation, Anime, Storybook presets** |
+| **Cost** | Free | **100% Free / Zero API Subscriptions** |
+
+---
+
+## 🛠️ Architecture
 
 ```mermaid
 graph TD
-    A[Streamlit Web UI] -->|1. Setup Config / User Choices| B[Story Engine - LangChain + Groq]
-    B -->|2. Generate Passage & 3 Options| A
-    A -->|3. Trigger Image Generation| C[Pollinations.ai Image API]
-    C -->|4. Return Scene Illustration URL| A
-    A -->|5. Trigger Voice Narration| D[gTTS - Google Text-to-Speech]
-    D -->|6. Stream Narration Audio| A
-    A -->|7. Export Full Story| E[Local Text File Download]
+    A[User Topic: e.g. Gubbare Wala Nursery Rhyme] --> B[Groq Llama 3.3 Engine]
+    B -->|Scene-by-Scene JSON| C[Scene Director]
+    C -->|Scene Dialogues| D[Edge-TTS Engine: hi-IN-SwaraNeural]
+    C -->|Visual Prompts| E[Pollinations FLUX: 3D Pixar Style]
+    D -->|High Fidelity Speech MP3| F[Video Assembly Engine]
+    E -->|High Resolution PNG| F
+    F -->|Ken Burns Zoom + Audio Sync + Subtitles| G[Final YouTube MP4 Video]
 ```
-
----
-
-## 🌟 Core Features
-
-### 1. Dynamic Branching & Story Setup
-* Defines custom story parameters: **Genre**, **Tone**, **Protagonist Name**, **Supporting Characters**, and **Core Premise**.
-* Generates 3 dynamic, contextual choice prompts after every passage, with an additional "Type Your Own Direction" text box for total creative freedom.
-* Ends the adventure gracefully with a user-controlled ending option.
-
-### 2. Live Scene Illustration
-* Auto-generates high-fidelity scene images for every generated passage using the **Pollinations.ai** keyless text-to-image API.
-* Allows user-configured toggles to enable/disable image loading for slower connections.
-
-### 3. Voice Narration (TTS)
-* Narrates the generated passage in real-time using **Google Text-to-Speech (gTTS)**.
-* Offers audio-playing controls right on the UI with simple toggles.
-
-### 4. Memory & Continuity
-* Leverages LangChain's memory states to preserve previous story paths, character details, and narrative consistency.
-* Allows users to download the complete story log as a `.txt` file upon ending the game.
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| **Frontend/UI** | Streamlit |
-| **LLM Orchestration** | LangChain |
-| **Inference Engine** | Groq Cloud API (Llama 3.3 70B) |
-| **Image Generation** | Pollinations.ai API |
-| **Text-to-Speech** | gTTS (Google Text-to-Speech) |
-| **Configuration** | Dotenv (Python-dotenv) |
 
 ---
 
 ## 📁 Project Structure
 
 ```
-ai_storyteller/
-├── app.py             # Streamlit UI & layout definitions
-├── story_engine.py    # LangChain prompt templates & Groq API routing
-├── image_gen.py       # Pollinations.ai image query helper
-├── tts.py             # Audio conversion and gTTS file handling
-├── requirements.txt   # Declared package dependencies
-├── .env.example       # Sample environment template
-├── .gitignore         # Excludes secret credentials
-└── README.md          # Project documentation
+AI-Storyteller-Machine/
+├── app.py             # Streamlit Studio (Video Generator + Interactive Storyteller)
+├── story_engine.py    # Groq Llama 3.3 scene script generator (JSON schema)
+├── image_gen.py       # Pollinations.ai 3D Pixar & animation styler
+├── tts.py             # Edge-TTS high-fidelity natural Hindi/English voice engine
+├── video_engine.py    # MoviePy 2.x Ken Burns motion, subtitle overlays & MP4 encoder
+├── requirements.txt   # Package dependencies
+├── .env.example       # Free Groq API key configuration
+└── README.md          # Documentation
 ```
 
 ---
 
-## 🚀 Setup & Run
+## 🚀 Quick Setup & Run
 
 ### 1. Install Dependencies
 ```bash
@@ -87,19 +59,23 @@ cd AI-Storyteller-Machine
 pip install -r requirements.txt
 ```
 
-### 2. Configure Environment Variables
-Copy `.env.example` to `.env` and fill in your free Groq API key:
+### 2. Configure Groq API Key
+Get your free API key at [console.groq.com](https://console.groq.com) and add it to `.env`:
 ```env
-GROQ_API_KEY=your_groq_api_key_here
+GROQ_API_KEY=gsk_your_groq_api_key_here
 ```
+*(Or simply enter it directly into the Streamlit sidebar password field!)*
 
-### 3. Run the Application Locally
+### 3. Launch App
 ```bash
 streamlit run app.py
 ```
 
 ---
 
-## 📝 Resume Blurb
-
-> **AI Storyteller Machine:** Built an interactive choose-your-own-adventure story generator using LangChain + Groq Llama 3.3. Orchestrated dynamic branching story paths based on user preferences, integrating the Pollinations.ai API for on-the-fly scene illustrations and gTTS for automated voice narration.
+## 💡 YouTube Kids Creation Workflow (Zero Cost)
+1. **Script & Scenes:** Type your topic (e.g. *"गुब्बारे वाला और नन्हे बच्चे"*).
+2. **Format Selection:** Choose **16:9** (Standard YouTube) or **9:16** (Shorts/Reels).
+3. **Voice Selection:** Select `hi-IN-SwaraNeural` (Lively female tone for rhymes).
+4. **Generate & Download:** Click **Generate YouTube Video** to download `.mp4`.
+5. *(Optional Polish):* Import into **CapCut Desktop** (Free) to add background nursery music and auto-sound effects!

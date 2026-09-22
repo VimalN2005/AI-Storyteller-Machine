@@ -1,6 +1,9 @@
- streamlit
-langchain==0.3.7
-langchain-groq==0.2.1
-python-dotenv==1.0.1
-gTTS==2.5.3
-requests==2.32.3
+streamlit>=1.30.0
+langchain>=0.3.0
+langchain-groq>=0.2.0
+langchain-core>=0.3.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+edge-tts>=7.0.0
+moviepy>=2.0.0
+pillow>=10.0.0

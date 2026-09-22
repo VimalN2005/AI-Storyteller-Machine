@@ -4,4 +4,6 @@ __pycache__/
 .venv/
 venv/
 .streamlit/secrets.toml
-.env.example
+*.mp4
+*.mp3
+*.png
